@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"strings"
 	"time"
 )
 
@@ -28,6 +29,9 @@ func NewAuthUseCase(ur UserRepository, tr RefreshTokenRepository, jm JWTManager,
 }
 
 func (a *AuthUseCase) Register(ctx context.Context, email, password string) error {
+	email = strings.ToLower(strings.TrimSpace(email))
+	password = strings.ToLower(strings.TrimSpace(password))
+
 	existingUser, err := a.userRepo.GetUserByEmail(ctx, email)
 	if err == nil && existingUser != nil {
 		return entity.ErrUserAlreadyExists
@@ -46,6 +50,9 @@ func (a *AuthUseCase) Register(ctx context.Context, email, password string) erro
 }
 
 func (a *AuthUseCase) Login(ctx context.Context, email, password string, clientIP string) (string, string, error) {
+	email = strings.ToLower(strings.TrimSpace(email))
+	password = strings.ToLower(strings.TrimSpace(password))
+
 	user, err := a.userRepo.GetUserByEmail(ctx, email)
 	if err != nil {
 		if errors.Is(err, entity.ErrUserNotFound) {
