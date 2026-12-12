@@ -21,7 +21,7 @@
     },
     "status": {
       "type": "string",
-      "enum": ["provisioning", "running", "deleting", "deleted", "failed"]
+      "enum": ["provisioning", "updating", "running", "deleting", "deleted", "failed"]
     },
     "connection_url": {
       "type": "string"

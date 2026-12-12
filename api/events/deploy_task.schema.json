@@ -14,7 +14,7 @@
     },
     "task_type": {
       "type": "string",
-      "enum": ["provision", "deprovision"]
+      "enum": ["provision", "update", "deprovision"]
     },
     "instance_id": {
       "type": "string",
@@ -22,6 +22,25 @@
     },
     "service_id": {
       "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "previous_values": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "service_id": {
+          "type": "string"
+        },
+        "plan_id": {
+          "type": "string"
+        }
+      }
     }
   }
 }
